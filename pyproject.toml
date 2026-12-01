@@ -24,6 +24,9 @@ dev = [
   "types-PyYAML>=6.0",
 ]
 
+[project.scripts]
+autoresolve = "autoresolve.cli:main"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

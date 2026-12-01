@@ -55,6 +55,7 @@ class Settings(BaseModel):
     db_path: Path = Path("var/autoresolve.db")
     fast: bool = False
     config_dir: Path = PROJECT_ROOT / "config"
+    data_dir: Path = PROJECT_ROOT / "data"
 
     @model_validator(mode="after")
     def _llm_is_complete(self) -> Settings:

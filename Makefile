@@ -29,7 +29,7 @@ format:
 	$(RUN) ruff format .
 
 demo:
-	@echo "make demo: not yet implemented (Phase 7)"
+	$(RUN) python -m autoresolve.cli demo --approve-all
 
 eval:
 	@echo "make eval: not yet implemented (Phase 10)"

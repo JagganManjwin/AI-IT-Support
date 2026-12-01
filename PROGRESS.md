@@ -9,7 +9,7 @@
 | 4 Governance engine | done | see git log | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
 | 5 ITSM adapters | done | see git log | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
 | 6 Agents | done | see git log | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
-| 7 Workflow | not started | | |
+| 7 Workflow | done | see git log | `make demo` 9/9; matrix and all extra behaviour tests pass |
 | 8 API | not started | | |
 | 9 Console | not started | | |
 | 10 Eval, packaging, docs | not started | | |
@@ -42,6 +42,12 @@
 - **Phase 6 — the LLM cannot choose the device or the caller.** They are overwritten from the session, and runbook ids
   that were not retrieved are dropped.
 - **Phase 6 — urgency keywords match whole words**, so "keyboard" is not "board".
+- **Phase 7 — runs store the full telemetry snapshot** and the governance audit event stores the whole rule context, so
+  a test rebuilds the decision from the audit record alone.
+- **Phase 7 — invariants are checked on every save**, not only in tests; an invalid run is refused.
+- **Phase 7 — one run at a time per device**, so concurrent reports cannot each pass the rate limit.
+- **Phase 7 — an unexpected crash escalates the run** from its last saved state instead of leaving it running.
+- **Phase 7 — if the intake model fails** and no fallback is configured, the employee's own words are passed on.
 
 ## Deviations
 <!-- Anything built differently from the docs, with the reason -->

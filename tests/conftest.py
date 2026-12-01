@@ -6,7 +6,8 @@ The network guard turns CLAUDE.md rule 5 (tests never touch the network) from a 
 from __future__ import annotations
 
 import socket
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -14,6 +15,8 @@ from helpers import CONFIG, build_ctx
 
 from autoresolve.config_files import load_config
 from autoresolve.governance.engine import GovernanceContext
+from autoresolve.services import Services, build_services
+from autoresolve.settings import Settings
 
 _CONFIG = load_config(CONFIG)
 
@@ -26,6 +29,31 @@ def make_ctx() -> Callable[..., GovernanceContext]:
         return build_ctx(_CONFIG, **overrides)
 
     return factory
+
+
+@pytest.fixture
+def settings(tmp_path: Path) -> Settings:
+    """Offline, seeded, fast, on a throwaway database. Built directly, so a developer's .env cannot leak in."""
+    return Settings(db_path=tmp_path / "test.db", seed=7, fast=True)
+
+
+@pytest.fixture
+def build(settings: Settings) -> Iterator[Callable[..., Services]]:
+    """Build services with parts replaced by name; everything built is closed afterwards."""
+    built: list[Services] = []
+
+    def factory(custom: Settings = settings, **overrides: Any) -> Services:
+        built.append(build_services(custom, **overrides))
+        return built[-1]
+
+    yield factory
+    for services in built:
+        services.close()
+
+
+@pytest.fixture
+def services(build: Callable[..., Services]) -> Services:
+    return build()
 
 
 LOOPBACK = {"127.0.0.1", "::1", "localhost"}
