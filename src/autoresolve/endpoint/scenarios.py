@@ -59,12 +59,13 @@ class ScenarioSpec(StrictConfig):
         """An unknown key would inject nothing and leave a healthy device behind a failing scenario."""
         if unknown := set(faults) - set(FAULT_ADAPTERS):
             raise ValueError(f"unknown fault keys {sorted(unknown)}; known: {sorted(FAULT_ADAPTERS)}")
+        typed: dict[str, Any] = {}
         for key, value in faults.items():
             try:
-                FAULT_ADAPTERS[key].validate_python(value)
+                typed[key] = FAULT_ADAPTERS[key].validate_python(value)
             except ValueError as exc:
                 raise ValueError(f"fault {key!r}: {exc}") from exc
-        return faults
+        return typed
 
 
 class _ScenarioFile(StrictConfig):

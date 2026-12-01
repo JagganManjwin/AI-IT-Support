@@ -2,9 +2,9 @@
 
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
-| 0 Scaffold & tooling | done | 789869a | Recipes run directly; GNU make itself not yet run (not installed locally) |
-| 1 Contracts & config | done | cdae375 | 140 tests; GNU make itself still not run |
-| 2 Endpoint simulator | not started | | |
+| 0 Scaffold & tooling | done | 789869a | `make setup lint test` verified with GNU make 4.4.1 on Windows |
+| 1 Contracts & config | done | cdae375 | 140 tests at commit |
+| 2 Endpoint simulator | done | see git log | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
 | 3 Knowledge | not started | | |
 | 4 Governance engine | not started | | |
 | 5 ITSM adapters | not started | | |

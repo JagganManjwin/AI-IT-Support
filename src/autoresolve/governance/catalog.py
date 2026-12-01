@@ -62,6 +62,26 @@ class ActionSpec(StrictConfig):
     preconditions: list[Check] = Field(default_factory=list)
     success_checks: list[Check] = Field(default_factory=list)
 
+    def param_problems(self, params: dict[str, str]) -> list[str]:
+        """Why these params may not be used (G-04). Also applied by the executor and the endpoint agent."""
+        problems = [f"unknown parameter {name!r}" for name in params if name not in self.params]
+        for name, spec in self.params.items():
+            value = params.get(name)
+            if value is None or not value.strip():
+                if spec.required or value is not None:
+                    problems.append(f"parameter {name!r} is missing or empty")
+            elif spec.allowed is not None and value not in spec.allowed:
+                problems.append(f"{name}={value!r} is not one of {', '.join(spec.allowed)}")
+        return problems
+
+    def protected_targets(self, params: dict[str, str]) -> list[str]:
+        """Params that name a protected target (G-03)."""
+        return [
+            f"{name}={params[name]!r} is protected"
+            for name, spec in self.params.items()
+            if spec.protected is not None and name in params and _is_protected(params[name], spec.protected)
+        ]
+
     @model_validator(mode="after")
     def _checks_use_required_params(self) -> ActionSpec:
         """A check on an absent param could never resolve, so catch it at load time."""
@@ -70,6 +90,12 @@ class ActionSpec(StrictConfig):
             if unknown := check.placeholders - required:
                 raise ValueError(f"{self.id}: metric {check.metric!r} uses undeclared params {sorted(unknown)}")
         return self
+
+
+def _is_protected(value: str, protected: list[str]) -> bool:
+    """Compare ignoring case, surrounding space, directory and a missing .exe, so a respelling is still caught."""
+    name = re.split(r"[\\/]", value.strip())[-1].casefold().removesuffix(".exe")
+    return name in {item.casefold().removesuffix(".exe") for item in protected}
 
 
 class _CatalogFile(StrictConfig):
