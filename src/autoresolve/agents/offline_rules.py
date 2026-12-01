@@ -212,9 +212,7 @@ def _findings(issue: IssueSummary, t: TelemetrySnapshot, catalog: dict[str, Acti
 
 def _reasoning(finding: _Finding, telemetry: TelemetrySnapshot, similar: list[SimilarIncident]) -> str:
     cited = ", ".join(f"{metric} = {resolve(metric, telemetry)}" for metric, _ in finding.metrics)
-    proposal = (
-        f"The catalog action {finding.action} addresses this." if finding.action else "No catalog action fits this."
-    )
+    proposal = f"The matching catalog action is {finding.action}." if finding.action else "No catalog action fits this."
     same = [incident for incident in similar if finding.action and incident.resolution_action == finding.action]
     worked = sum(incident.outcome == "resolved" for incident in same)
     history = f" It resolved {worked} of {len(same)} similar past incidents." if same else ""

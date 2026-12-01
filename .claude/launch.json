@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "autoresolve",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "--no-sync", "uvicorn", "--factory", "autoresolve.api.app:create_app", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}

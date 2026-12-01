@@ -11,7 +11,7 @@
 | 6 Agents | done | see git log | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
 | 7 Workflow | done | see git log | `make demo` 9/9; matrix and all extra behaviour tests pass |
 | 8 API | done | see git log | Every endpoint in API_AND_UI 1, checked against the doc by a test |
-| 9 Console | not started | | |
+| 9 Console | done | see git log | Walked through in a browser: chat, approve, reject, every page; screenshots in docs/screenshots |
 | 10 Eval, packaging, docs | not started | | |
 
 ## Decisions
@@ -52,6 +52,10 @@
   approval and blocked = share of runs with a verdict; escalation = share of all runs; median = run start to resolution.
 - **Phase 8 — `/fleet` also returns `active_scenario`** and `/health` the ITSM URL, for the scenario lab and incident links.
   Agents never read either.
+- **Phase 9 — verdict bar uses darker fills than the chips** (chip backgrounds are too pale for a bar). Checked for colour-
+  blind separation; every segment is also labelled with text and a count.
+- **Phase 9 — React Router 7** instead of 6, because 6 has published security advisories.
+- **Phase 9 — the before/after panel ignores differences inside the simulator's noise**, so highlights mean something.
 
 ## Deviations
 <!-- Anything built differently from the docs, with the reason -->
