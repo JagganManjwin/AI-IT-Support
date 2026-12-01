@@ -5,7 +5,7 @@
 | 0 Scaffold & tooling | done | 789869a | `make setup lint test` verified with GNU make 4.4.1 on Windows |
 | 1 Contracts & config | done | cdae375 | 140 tests at commit |
 | 2 Endpoint simulator | done | see git log | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
-| 3 Knowledge | not started | | |
+| 3 Knowledge | done | see git log | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
 | 4 Governance engine | not started | | |
 | 5 ITSM adapters | not started | | |
 | 6 Agents | not started | | |
