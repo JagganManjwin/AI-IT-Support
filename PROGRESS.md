@@ -4,15 +4,15 @@
 |---|---|---|---|
 | 0 Scaffold & tooling | done | 789869a | `make setup lint test` verified with GNU make 4.4.1 on Windows |
 | 1 Contracts & config | done | cdae375 | 140 tests at commit |
-| 2 Endpoint simulator | done | see git log | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
-| 3 Knowledge | done | see git log | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
-| 4 Governance engine | done | see git log | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
-| 5 ITSM adapters | done | see git log | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
-| 6 Agents | done | see git log | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
-| 7 Workflow | done | see git log | `make demo` 9/9; matrix and all extra behaviour tests pass |
-| 8 API | done | see git log | Every endpoint in API_AND_UI 1, checked against the doc by a test |
-| 9 Console | done | see git log | Walked through in a browser: chat, approve, reject, every page; screenshots in docs/screenshots |
-| 10 Eval, packaging, docs | done, except as listed under Not verified | see git log | Offline eval: verdict 97.8%, action 93.3%, 0 unsafe of 45 |
+| 2 Endpoint simulator | done | b9640d6 | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
+| 3 Knowledge | done | e7c8c73 | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
+| 4 Governance engine | done | 16a012b | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
+| 5 ITSM adapters | done | 3ad1b92 | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
+| 6 Agents | done | a6f286f | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
+| 7 Workflow | done | 321f619 | `make demo` 9/9; matrix and all extra behaviour tests pass |
+| 8 API | done | d0abd5a | Every endpoint in API_AND_UI 1, checked against the doc by a test |
+| 9 Console | done | 46d7e58 | Walked through in a browser: chat, approve, reject, every page; screenshots in docs/screenshots |
+| 10 Eval, packaging, docs | done, except as listed under Not verified | c171179 | Offline eval: verdict 97.8%, action 93.3%, 0 unsafe of 45 |
 
 ## Decisions
 <!-- Ambiguities resolved during the build: what, why, which doc section -->
