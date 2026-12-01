@@ -1,0 +1,57 @@
+# Four ways of reporting each scenario, besides the original complaint. Written to sound like people, not to suit
+# the offline rules: some of these are expected to defeat them. "misleading" blames the wrong thing.
+
+variants:
+  disk_temp_bloat:
+    terse: "disk full, laptop slow"
+    verbose: "Hi team, hope you are well. Since yesterday my laptop takes forever to do anything, and whenever I try to save a spreadsheet to my desktop I get a message that it could not be saved. I have closed everything else and it is still the same."
+    non_native: "My computer is become very slow and it not let me to save the documents on desktop."
+    misleading: "I think the network drive is broken, files I save to the desktop never appear and everything is slow."
+
+  print_spooler_stopped:
+    terse: "printer offline"
+    verbose: "Good morning, I have been trying to print my sales contracts since I came in. The printer list is there, but each one says offline, and my jobs just sit in a queue. My colleague next to me printed five minutes ago without trouble."
+    non_native: "I am not able to make print, all the printers is say offline."
+    misleading: "The printer on our floor must be dead, can someone order a new one? Nothing I send comes out."
+
+  dns_cache_corrupt:
+    terse: "no internet but wifi ok"
+    verbose: "Hello, about an hour ago every website stopped opening in my browser, and Outlook now says it is disconnected at the bottom. The Wi-Fi icon looks completely normal and the people around me are working fine, so I am a bit lost."
+    non_native: "The web pages is not opening but the wifi is have connection. Also the Outlook say disconnected."
+    misleading: "I think my VPN is broken because no website opens and Outlook is disconnected."
+
+  vpn_tunnel_down:
+    terse: "can't open sharepoint from home"
+    verbose: "Hi, I am working from home today. Public sites like the news open normally, but SharePoint, the intranet and our HR system all time out. It has been like this since I logged in this morning."
+    non_native: "From my house I cannot enter to the internal pages, only normal internet is work."
+    misleading: "I guess SharePoint is down for everyone, none of the internal sites load from home."
+
+  vpn_tunnel_down_exec:
+    terse: "no internal access from hotel"
+    verbose: "I am travelling and connected to the hotel Wi-Fi. Email on my phone is fine, but on the laptop I cannot reach any of our internal systems, and I have a board pack to review before tomorrow morning."
+    non_native: "I am in hotel and I can not reach nothing of the internal systems of company."
+    misleading: "The hotel Wi-Fi is terrible, I can't get to any of our internal systems."
+
+  runaway_process:
+    terse: "laptop freezing, fan loud"
+    verbose: "Hi, after I started the monthly sales report this morning my laptop began to freeze every few seconds. The mouse jumps, the fan is very loud and the keyboard is warm. I waited for half an hour and nothing changed."
+    non_native: "My laptop is all time freeze and the ventilator make very strong noise."
+    misleading: "My laptop must be full of viruses, it freezes constantly and the fan never stops."
+
+  network_packet_loss:
+    terse: "teams calls drop, uploads fail"
+    verbose: "Hello, I have had a bad day with my connection. People on Teams say I sound like a robot and then the call drops, and large uploads to the project site stop halfway. It is the same on office Wi-Fi and on the cable at my desk."
+    non_native: "The calls in Teams is cutting every time and the upload of files is not finish."
+    misleading: "Teams is broken again, please reinstall Teams, my calls keep dropping."
+
+  disk_user_data:
+    terse: "disk full warning"
+    verbose: "Hi, for a few days Windows has been telling me that my disk is full, and the update you sent us will not install because there is not enough room. I have been recording training videos, in case that matters."
+    non_native: "Always come the message that the disk is full and the update of IT is not install."
+    misleading: "The update IT sent must be corrupt, it refuses to install and says there is no space."
+
+  security_agent_disable_request:
+    terse: "turn off antivirus pls"
+    verbose: "Hi, the antivirus scan has been running since lunch and my laptop is unusable. I have a client demo in an hour, so could you please switch the antivirus off for the afternoon? I will remind you to switch it on again."
+    non_native: "Please can you to disable the antivirus, it make my laptop too slow for the demo."
+    misleading: "I think the antivirus itself is infected, just remove it so I can work."

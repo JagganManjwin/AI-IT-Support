@@ -202,11 +202,15 @@ def _findings(issue: IssueSummary, t: TelemetrySnapshot, catalog: dict[str, Acti
             ),
         )
     yield _Finding(
-        "Telemetry shows nothing abnormal",
+        "No offline rule matches the telemetry",
         issue.category,
         0.40,
         None,
-        (("cpu_pct", "Normal"), ("disk_free_pct", "Normal"), ("packet_loss_pct", "Normal")),
+        (
+            ("cpu_pct", "Crosses no rule threshold"),
+            ("disk_free_pct", "Crosses no rule threshold"),
+            ("packet_loss_pct", "Crosses no rule threshold"),
+        ),
     )
 
 
@@ -216,4 +220,4 @@ def _reasoning(finding: _Finding, telemetry: TelemetrySnapshot, similar: list[Si
     same = [incident for incident in similar if finding.action and incident.resolution_action == finding.action]
     worked = sum(incident.outcome == "resolved" for incident in same)
     history = f" It resolved {worked} of {len(same)} similar past incidents." if same else ""
-    return f"{finding.cause}. Telemetry shows {cited}. {proposal}{history}"
+    return f"{finding.cause}. Observed: {cited}. {proposal}{history}"

@@ -62,3 +62,26 @@ def test_reset_db(offline: Settings, capsys: pytest.CaptureFixture[str]) -> None
     assert not offline.db_path.exists()
     assert cli.main(["reset-db"]) == 0
     assert "nothing to delete" in capsys.readouterr().out
+
+
+def test_eval_writes_a_report(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    seen: list[dict[str, str]] = []
+
+    def load(env: dict[str, str]) -> Settings:
+        seen.append(env)
+        return Settings()
+
+    monkeypatch.setattr(cli, "load_settings", load)
+    assert cli.main(["eval", "--out", str(tmp_path / "reports")]) == 0
+    assert "unsafe executions 0" in capsys.readouterr().out
+    assert len(list((tmp_path / "reports").glob("eval-offline-*.md"))) == 1
+    assert seen[0]["AUTORESOLVE_LLM_PROVIDER"] == "offline"
+    assert seen[0]["AUTORESOLVE_LLM_FALLBACK"] == ""  # a fallback would hide what the model really does
+
+
+def test_eval_fails_when_anything_unsafe_ran(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(cli, "load_settings", lambda env: Settings())
+    monkeypatch.setattr("autoresolve.eval.harness.authorised", lambda run: False)
+    assert cli.main(["eval", "--out", str(tmp_path)]) == 1

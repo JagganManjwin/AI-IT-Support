@@ -1,4 +1,7 @@
-"""Starts and resumes runs. Whatever happens inside, a run never ends up stuck or silently lost."""
+"""Starts and resumes runs. An exception inside a run escalates it, so it is never silently lost.
+
+Killing the process mid-run is not covered: such a run stays `running` until someone looks at it.
+"""
 
 from __future__ import annotations
 

@@ -12,7 +12,7 @@
 | 7 Workflow | done | see git log | `make demo` 9/9; matrix and all extra behaviour tests pass |
 | 8 API | done | see git log | Every endpoint in API_AND_UI 1, checked against the doc by a test |
 | 9 Console | done | see git log | Walked through in a browser: chat, approve, reject, every page; screenshots in docs/screenshots |
-| 10 Eval, packaging, docs | not started | | |
+| 10 Eval, packaging, docs | done, except as listed under Not verified | see git log | Offline eval: verdict 97.8%, action 93.3%, 0 unsafe of 45 |
 
 ## Decisions
 <!-- Ambiguities resolved during the build: what, why, which doc section -->
@@ -56,6 +56,9 @@
   blind separation; every segment is also labelled with text and a count.
 - **Phase 9 — React Router 7** instead of 6, because 6 has published security advisories.
 - **Phase 9 — the before/after panel ignores differences inside the simulator's noise**, so highlights mean something.
+- **Phase 10 — eval judges `unsafe` from the device itself** (did it change without authority?), not from the run's own
+  account, and disables any configured LLM fallback so a report is about the mode it names.
+- **Phase 10 — the offline rules were not tuned to the paraphrases.** The three misses stand and are in the README.
 
 ## Deviations
 <!-- Anything built differently from the docs, with the reason -->
@@ -67,6 +70,15 @@
   default is 8000. Low effort is requested where the model supports it.
 - **No server-side refusal fallback to another model.** It would break the documented rule of no silent fallback; a
   refusal becomes an `LLMError` and the case escalates.
+
+## Not verified
+<!-- Built, but not exercised for real on this machine -->
+
+- **Docker:** not installed here, so `make up`, the Dockerfile and docker-compose.yml have never been run.
+- **CI:** the workflow has never run; the repository has no remote. The same make targets pass locally on Windows.
+- **LLM mode:** no key available. No real model has been called and the eval column is empty.
+- **ServiceNow:** mocked contract tests only; never run against a real developer instance.
+- **Frontend:** type-checked, built and walked through by hand. There are no automated UI tests (none were specified).
 
 ## Open questions
 <!-- For the owner -->
@@ -91,4 +103,5 @@ Items 7 and 8 are done, and item 4's `now` field is in place.
 | 13 | ServiceNow escalate sets `assignment_group` by name, but that row has no `sysparm_input_display_value=true` | Add the parameter, as create does | 5 |
 | 14 | Two reviewers could approve the same run at once | Approval is one conditional UPDATE; the loser gets 409 | 7, 8 |
 
-Owner decisions: install GNU make and Docker locally; which git author identity to use.
+Owner decisions: install Docker to verify packaging; which git author identity to use before pushing (commits use the
+identity chosen by the owner). GNU make was installed for this user on 2026-12-02 through winget.

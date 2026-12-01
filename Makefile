@@ -3,6 +3,7 @@
 
 RUN := uv run --no-sync
 HAS_WEB := $(wildcard web/package.json)
+PROVIDER ?= offline
 
 .PHONY: setup dev dev-api dev-web test lint format demo eval build up
 
@@ -38,14 +39,12 @@ demo:
 	$(RUN) python -m autoresolve.cli demo --approve-all
 
 eval:
-	@echo "make eval: not yet implemented (Phase 10)"
+	$(RUN) python -m autoresolve.cli eval --provider $(PROVIDER)
 
 build:
 ifneq ($(HAS_WEB),)
 	npm --prefix web run build
-else
-	@echo "make build: not yet implemented (Phase 9)"
 endif
 
 up:
-	@echo "make up: not yet implemented (Phase 10)"
+	docker compose up --build

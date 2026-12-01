@@ -1,0 +1,11 @@
+# Allow-list: nothing (secrets, databases, local tooling) enters the build unless named here.
+*
+!pyproject.toml
+!uv.lock
+!src/
+!config/
+!data/
+!web/
+web/node_modules
+web/dist
+**/__pycache__

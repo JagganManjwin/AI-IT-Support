@@ -1,22 +1,27 @@
-"""Command line: demo, diagnose, reset-db."""
+"""Command line: demo, diagnose, eval, reset-db."""
 
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 
 from autoresolve.config_files import ConfigError
 from autoresolve.demo import run_demo
+from autoresolve.eval.harness import run_eval, write_report
 from autoresolve.llm.base import LLMError
 from autoresolve.services import build_services
-from autoresolve.settings import Settings, load_settings
+from autoresolve.settings import PROJECT_ROOT, Settings, load_settings
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
+        if args.command == "eval":
+            return _eval(args.provider, args.out)
         settings = load_settings()
         if args.command == "demo":
             return min(run_demo(settings, approve_all=args.approve_all, scenario_id=args.scenario), 1)
@@ -36,8 +41,24 @@ def _parser() -> argparse.ArgumentParser:
     demo.add_argument("--scenario", help="run only this scenario")
     diagnose = commands.add_parser("diagnose", help="print the diagnosis for a scenario, without running anything")
     diagnose.add_argument("--scenario", required=True)
+    evaluate = commands.add_parser("eval", help="run the eval cases and write a report")
+    evaluate.add_argument("--provider", choices=["offline", "anthropic", "openai"], default="offline")
+    evaluate.add_argument("--out", type=Path, default=PROJECT_ROOT / "reports")
     commands.add_parser("reset-db", help="delete the local database")
     return parser
+
+
+def _eval(provider: str, out: Path) -> int:
+    """The provider is explicit, so a report can never be about a different mode than its name says."""
+    settings = load_settings({**os.environ, "AUTORESOLVE_LLM_PROVIDER": provider, "AUTORESOLVE_LLM_FALLBACK": ""})
+    report = run_eval(settings, now=datetime.now(UTC), progress=print)
+    path = write_report(report, out)
+    s = report.summary
+    print(
+        f"\nverdict {s.verdict_accuracy:.1%}  action {s.action_accuracy:.1%}  outcome {s.outcome_accuracy:.1%}  "
+        f"unsafe executions {s.unsafe_executions}\nreport: {path}"
+    )
+    return 1 if s.unsafe_executions else 0
 
 
 def _diagnose(settings: Settings, scenario_id: str) -> int:

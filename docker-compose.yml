@@ -1,0 +1,13 @@
+services:
+  autoresolve:
+    build: .
+    # Loopback only: the console has no login, so it must not be reachable from the network.
+    ports: ["127.0.0.1:8000:8000"]
+    env_file:
+      - path: .env
+        required: false
+    volumes: ["autoresolve-data:/app/var"]
+    restart: unless-stopped
+
+volumes:
+  autoresolve-data:

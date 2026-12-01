@@ -172,6 +172,14 @@ def test_every_non_prohibited_action_has_a_handler_and_no_other_does() -> None:
     assert set(HANDLERS) == {a.id for a in CONFIGURED.catalog.values() if a.risk != "prohibited"}
 
 
+def test_prohibited_actions_are_refused_even_if_someone_adds_a_handler(
+    rig: Rig, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setitem(HANDLERS, "reinstall_os", lambda state, params: "wiped")
+    with pytest.raises(ActionNotAllowed, match="refused at the endpoint"):
+        rig.agent.run("LT-0142", "reinstall_os", {})
+
+
 def test_kill_process_is_case_insensitive_and_fails_when_absent(rig: Rig) -> None:
     rig.fleet.inject("runaway_process")
     result = rig.agent.run("LT-0217", "kill_process", {"process": "reportbuilder.EXE"})
