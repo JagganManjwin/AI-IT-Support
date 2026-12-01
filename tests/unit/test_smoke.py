@@ -5,21 +5,11 @@ from __future__ import annotations
 import re
 import socket
 from importlib.metadata import version
-from pathlib import Path
 
 import pytest
+from helpers import fenced_blocks, read
 
 import autoresolve
-
-ROOT = Path(__file__).resolve().parents[2]
-
-
-def fenced_block(doc: str, language: str) -> str:
-    """The first fenced block of a language, so tests check files against the docs rather than a copy."""
-    text = (ROOT / doc).read_text(encoding="utf-8")
-    match = re.search(rf"```{language}\n(.*?)```", text, re.DOTALL)
-    assert match, f"no {language} block in {doc}"
-    return match.group(1)
 
 
 def test_installed_version_matches_package() -> None:
@@ -27,16 +17,16 @@ def test_installed_version_matches_package() -> None:
 
 
 def test_makefile_defines_every_documented_command() -> None:
-    documented = set(re.findall(r"^make (\w+)", fenced_block("CLAUDE.md", "bash"), re.MULTILINE))
-    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
+    documented = set(re.findall(r"^make (\w+)", fenced_blocks("CLAUDE.md", "bash")[0], re.MULTILINE))
+    makefile = read("Makefile")
     defined = set(re.findall(r"^([\w-]+):", makefile, re.MULTILINE))
     assert documented
     assert documented <= defined
 
 
 def test_env_example_matches_integrations_doc() -> None:
-    example = (ROOT / ".env.example").read_text(encoding="utf-8")
-    assert example.strip() == fenced_block("docs/INTEGRATIONS.md", "dotenv").strip()
+    example = read(".env.example")
+    assert example.strip() == fenced_blocks("docs/INTEGRATIONS.md", "dotenv")[0].strip()
 
 
 @pytest.mark.parametrize("host", ["example.com", "93.184.215.14"])

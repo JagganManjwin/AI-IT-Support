@@ -1,0 +1,25 @@
+# Governance policy parameters.
+# The rules themselves are code (src/autoresolve/governance/rules.py) so they are unit-tested;
+# this file holds the thresholds and switches an operator is expected to tune.
+
+thresholds:
+  # Below this the agent may not act at all; the case goes to a human.
+  min_confidence_any: 0.50
+  # Below this the agent may act only with human approval.
+  min_confidence_auto: 0.80
+  # Historical success rate of the proposed action for this category, below which approval is required.
+  min_historical_success_rate: 0.60
+  # Minimum similar past incidents before the historical success rate is trusted.
+  min_historical_sample: 5
+  # Automated (no-approval) executions allowed per device in a rolling 24 hours.
+  max_auto_actions_per_device_24h: 3
+
+device_criticality:
+  # Devices at these criticality levels need approval for ANY remote action.
+  approval_required_for: [executive, critical]
+
+change_freeze:
+  enabled: false
+  reason: "Quarter-end change freeze"
+
+disabled_rules: []   # e.g. [G-12] to switch a rule off in a demo

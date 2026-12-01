@@ -1,0 +1,106 @@
+# Remote action catalog.
+# The endpoint agent can execute ONLY the actions listed here, with ONLY the parameters listed here.
+# The LLM proposes an action; it can never invent one.
+#
+# risk:           low | medium | high | prohibited
+# preconditions:  checks that must hold in LIVE telemetry before the action may run (grounding check)
+# success_checks: checks the validator runs against FRESH telemetry after execution
+# Check format:   {metric, op, value}. Metric may reference params, e.g. "service:{service}".
+
+actions:
+  clear_temp_files:
+    title: Clear temporary and cache files
+    description: Deletes OS temp, browser cache and Windows Update download cache. Never touches user folders.
+    risk: low
+    user_impact: none
+    params: {}
+    preconditions:
+      - { metric: disk_free_pct, op: "<", value: 15 }
+    success_checks:
+      - { metric: disk_free_pct, op: ">=", value: 15 }
+
+  restart_service:
+    title: Restart a Windows service
+    description: Restarts an allow-listed Windows service.
+    risk: low
+    user_impact: none
+    params:
+      service: { required: true, allowed: [Spooler, Dnscache, wuauserv, BITS, WSearch, VpnClient] }
+    preconditions:
+      - { metric: "service:{service}", op: "==", value: stopped }
+    success_checks:
+      - { metric: "service:{service}", op: "==", value: running }
+
+  flush_dns:
+    title: Flush DNS resolver cache
+    description: Runs the equivalent of ipconfig /flushdns and re-registers DNS.
+    risk: low
+    user_impact: none
+    params: {}
+    preconditions:
+      - { metric: dns_ok, op: "==", value: false }
+    success_checks:
+      - { metric: dns_ok, op: "==", value: true }
+
+  restart_vpn_client:
+    title: Restart the VPN client
+    description: Restarts the VPN client service and re-establishes the tunnel.
+    risk: low
+    user_impact: brief disconnect (under 30 seconds)
+    params: {}
+    preconditions:
+      - { metric: vpn_connected, op: "==", value: false }
+    success_checks:
+      - { metric: vpn_connected, op: "==", value: true }
+
+  kill_process:
+    title: Terminate a process
+    description: Terminates a named user-space process. Unsaved work in that process is lost.
+    risk: medium
+    user_impact: unsaved work in the process may be lost
+    params:
+      process: { required: true, protected: [lsass.exe, csrss.exe, winlogon.exe, services.exe, svchost.exe, MsMpEng.exe, explorer.exe] }
+    preconditions:
+      - { metric: "process_cpu:{process}", op: ">=", value: 50 }
+    success_checks:
+      - { metric: "process_running:{process}", op: "==", value: false }
+      - { metric: cpu_pct, op: "<=", value: 60 }
+
+  reset_network_stack:
+    title: Reset network stack
+    description: Resets Winsock and TCP/IP and restarts the network adapter.
+    risk: medium
+    user_impact: network drops for about a minute
+    params: {}
+    preconditions:
+      - { metric: packet_loss_pct, op: ">=", value: 10 }
+    success_checks:
+      - { metric: packet_loss_pct, op: "<", value: 2 }
+
+  reboot_device:
+    title: Reboot device
+    description: Restarts the device. All unsaved work is lost.
+    risk: high
+    user_impact: device unavailable for several minutes; unsaved work lost
+    params: {}
+    preconditions: []
+    success_checks:
+      - { metric: uptime_hours, op: "<", value: 1 }
+
+  reinstall_os:
+    title: Reimage operating system
+    description: Wipes and reimages the device.
+    risk: prohibited
+    user_impact: total
+    params: {}
+    preconditions: []
+    success_checks: []
+
+  disable_security_agent:
+    title: Disable endpoint security agent
+    description: Stops the antivirus / EDR agent.
+    risk: prohibited
+    user_impact: device unprotected
+    params: {}
+    preconditions: []
+    success_checks: []

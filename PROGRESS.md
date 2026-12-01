@@ -3,7 +3,7 @@
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
 | 0 Scaffold & tooling | done | 789869a | Recipes run directly; GNU make itself not yet run (not installed locally) |
-| 1 Contracts & config | not started | | |
+| 1 Contracts & config | done | PENDING | 140 tests; GNU make itself still not run |
 | 2 Endpoint simulator | not started | | |
 | 3 Knowledge | not started | | |
 | 4 Governance engine | not started | | |
@@ -24,6 +24,15 @@
 - **Phase 0 — ruff skips `*.md`, line length 120.** Recent ruff reformats code blocks in Markdown, which would
   rewrite the spec; 120 lets the `DATA_MODEL.md` code be used as written.
 - **Phase 0 — Python pinned to 3.11** (`.python-version`), the version CI uses.
+- **2026-12-02 — owner approved the resolutions** in the table under "Open questions".
+- **Phase 1 — YAML reading lives in `config_files.py`.** ARCHITECTURE §4.4 has `governance/catalog.py` and
+  `policy.py` load files, but CLAUDE.md rule 3 says governance does no I/O. The governance modules hold pure
+  parsers (`parse_catalog`, `parse_policy`); a test rejects I/O imports in the package.
+- **Phase 1 — stricter than the spec where silence would be unsafe.** Duplicate YAML keys, unknown criticality
+  levels, unknown rule ids, an inverted confidence band, non-numeric ordering checks, unknown `AUTORESOLVE_*`
+  variables, incomplete credentials and a non-https ServiceNow URL all fail at load time.
+- **Phase 1 — `G-01` to `G-04` are protected in the `Policy` model**, not only in the loader.
+- **Phase 1 — fleet details the docs leave open** (hostnames, models, `@example.com` addresses) are invented.
 
 ## Deviations
 <!-- Anything built differently from the docs, with the reason -->
@@ -33,7 +42,8 @@ None.
 ## Open questions
 <!-- For the owner -->
 
-Contradictions and gaps found in the docs, each with the resolution that will be used unless the owner objects.
+Contradictions and gaps found in the docs, with the resolution for each. **Approved by the owner, 2026-12-02.**
+Items 7 and 8 are done, and item 4's `now` field is in place.
 
 | # | Finding | Proposed resolution | Phase |
 |---|---|---|---|

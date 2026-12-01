@@ -1,0 +1,16 @@
+# Simulated fleet. Order matters: each device's telemetry jitter is seeded by seed + position.
+# criticality: standard | executive | critical (see device_criticality in policies.yaml)
+
+devices:
+  - { id: LT-0142, hostname: FIN-LT-0142, user: Priya Nair, email: priya.nair@example.com, department: Finance,
+      model: Latitude 7440, os: Windows 11, criticality: standard }
+  - { id: LT-0217, hostname: SAL-LT-0217, user: Arjun Mehta, email: arjun.mehta@example.com, department: Sales,
+      model: ThinkPad T14, os: Windows 11, criticality: standard }
+  - { id: LT-0388, hostname: ENG-LT-0388, user: Sara Al-Qahtani, email: sara.alqahtani@example.com,
+      department: Engineering, model: ThinkPad P16, os: Windows 11, criticality: standard }
+  - { id: LT-0001, hostname: EXE-LT-0001, user: Daniel Brooks, email: daniel.brooks@example.com,
+      department: Executive Office, model: EliteBook 1040, os: Windows 11, criticality: executive }
+  - { id: WS-TRD-07, hostname: TRE-WS-TRD-07, user: Trading Desk 7, email: trading.desk7@example.com,
+      department: Treasury, model: Precision 5860, os: Windows 11, criticality: critical }
+  - { id: LT-0455, hostname: HR-LT-0455, user: Meera Iyer, email: meera.iyer@example.com, department: HR,
+      model: Latitude 7440, os: Windows 11, criticality: standard }
