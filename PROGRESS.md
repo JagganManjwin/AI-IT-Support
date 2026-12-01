@@ -1,0 +1,55 @@
+# PROGRESS — AutoResolve
+
+| Phase | Status | Commit | Notes |
+|---|---|---|---|
+| 0 Scaffold & tooling | done | `chore: scaffold` | Recipes run directly; GNU make itself not yet run (not installed locally) |
+| 1 Contracts & config | not started | | |
+| 2 Endpoint simulator | not started | | |
+| 3 Knowledge | not started | | |
+| 4 Governance engine | not started | | |
+| 5 ITSM adapters | not started | | |
+| 6 Agents | not started | | |
+| 7 Workflow | not started | | |
+| 8 API | not started | | |
+| 9 Console | not started | | |
+| 10 Eval, packaging, docs | not started | | |
+
+## Decisions
+<!-- Ambiguities resolved during the build: what, why, which doc section -->
+
+- **Phase 0 — mypy strict on all of `src`.** CLAUDE.md asks for strict on `governance/` and `models.py`; mypy's
+  strict switch is global only, and the wider scope is the safer one.
+- **Phase 0 — network guard in `tests/conftest.py`.** Makes rule 5 (tests never touch the network) a test failure.
+- **Phase 0 — LF line endings through `.gitattributes`.** Phase 3 needs byte-identical regeneration on Windows too.
+- **Phase 0 — ruff skips `*.md`, line length 120.** Recent ruff reformats code blocks in Markdown, which would
+  rewrite the spec; 120 lets the `DATA_MODEL.md` code be used as written.
+- **Phase 0 — Python pinned to 3.11** (`.python-version`), the version CI uses.
+
+## Deviations
+<!-- Anything built differently from the docs, with the reason -->
+
+None.
+
+## Open questions
+<!-- For the owner -->
+
+Contradictions and gaps found in the docs, each with the resolution that will be used unless the owner objects.
+
+| # | Finding | Proposed resolution | Phase |
+|---|---|---|---|
+| 1 | An approval can come hours after diagnosis, but the resume graph goes straight to `execute`, so preconditions are no longer checked against **live** telemetry (GOVERNANCE §1.5). The fleet is also in memory, so a restart clears the fault. | Executor re-checks preconditions on fresh telemetry; if they fail, result is `rejected` and the run escalates | 4, 7 |
+| 2 | DATA_MODEL invariant 5 (every run has an incident number) vs INTEGRATIONS §5.2 (ITSM failure never blocks) | If create fails, open a local incident instead and audit the failure | 5, 7 |
+| 3 | G-16 fires only if **no** cited metric resolves, so one real metric can hide invented ones | Any unresolvable cited metric also fires G-16 (stricter) | 4 |
+| 4 | "No clock reads" in governance, but `decided_at` defaults to `utcnow()` and the context has no time | Add `now` to `GovernanceContext`; the engine sets `decided_at` from it | 4 |
+| 5 | Which rules run when no action is proposed? GOVERNANCE §4 says only G-06; SCENARIOS expects G-05 too | G-05 and G-06 run; every other rule is skipped | 4 |
+| 6 | `compact()` drops fields and all but 5 processes, but decisions must be reproducible from the audit record (PRD §7) | Audit the full snapshot with the governance event; prompts keep `compact()` | 7 |
+| 7 | The scenario loader is tested in Phase 1 but needs `DeviceState`, and it is listed in Phase 2 | Create the `DeviceState` dataclass and loader in Phase 1; behaviour stays in Phase 2 | 1 |
+| 8 | Catalog and policy loaders are tested in Phase 1 but their files are listed in Phase 4 | Models and loaders in Phase 1; rules, checks and engine in Phase 4 | 1 |
+| 9 | Success rates must be within ±0.05, but random sampling at about 36 incidents per action varies by about ±0.06 | Generate outcomes by exact quota, then shuffle with the seed | 3 |
+| 10 | PRD §2 says "immutable audit trail"; the table is ordinary SQLite | SQL triggers refuse UPDATE and DELETE on `audit_events` | 7 |
+| 11 | `variants.yaml` is in `eval/` (TESTING, BUILD_PLAN) and in `src/autoresolve/eval/` (ARCHITECTURE) | ARCHITECTURE wins on structure | 10 |
+| 12 | "One runbook per catalog action" (ARCHITECTURE) vs "per non-prohibited action" (SCENARIOS) | SCENARIOS wins: 7 + 3 = 10 | 3 |
+| 13 | ServiceNow escalate sets `assignment_group` by name, but that row has no `sysparm_input_display_value=true` | Add the parameter, as create does | 5 |
+| 14 | Two reviewers could approve the same run at once | Approval is one conditional UPDATE; the loser gets 409 | 7, 8 |
+
+Owner decisions: install GNU make and Docker locally; which git author identity to use.

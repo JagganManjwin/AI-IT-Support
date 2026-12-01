@@ -1,0 +1,3 @@
+# LF everywhere: generated data (data/history/incidents.jsonl) must be byte-identical on every platform.
+* text=auto eol=lf
+*.png binary

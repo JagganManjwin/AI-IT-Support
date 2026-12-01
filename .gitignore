@@ -1,0 +1,21 @@
+# secrets
+.env
+
+# runtime and generated output
+var/
+reports/
+web/node_modules
+web/dist
+
+# python
+.venv/
+__pycache__/
+*.egg-info/
+dist/
+.coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# local agent settings
+.claude/settings.local.json
