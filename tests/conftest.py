@@ -6,9 +6,27 @@ The network guard turns CLAUDE.md rule 5 (tests never touch the network) from a 
 from __future__ import annotations
 
 import socket
+from collections.abc import Callable
 from typing import Any
 
 import pytest
+from helpers import CONFIG, build_ctx
+
+from autoresolve.config_files import load_config
+from autoresolve.governance.engine import GovernanceContext
+
+_CONFIG = load_config(CONFIG)
+
+
+@pytest.fixture
+def make_ctx() -> Callable[..., GovernanceContext]:
+    """A context that passes every rule; each test changes one thing."""
+
+    def factory(**overrides: Any) -> GovernanceContext:
+        return build_ctx(_CONFIG, **overrides)
+
+    return factory
+
 
 LOOPBACK = {"127.0.0.1", "::1", "localhost"}
 

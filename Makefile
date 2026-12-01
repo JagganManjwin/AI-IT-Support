@@ -17,6 +17,7 @@ dev:
 
 test:
 	$(RUN) pytest --cov=autoresolve --cov-fail-under=85
+	$(RUN) coverage report --include="*/governance/*" --fail-under=95
 
 lint:
 	$(RUN) ruff check .

@@ -1,34 +1,59 @@
-"""Inputs to a governance decision. The engine itself arrives in Phase 4.
-
-Everything a rule may look at is gathered into GovernanceContext first, so evaluation is a pure function.
-"""
+"""The governance engine: every enabled rule, most restrictive effect wins. No LLM, no I/O, no clock."""
 
 from __future__ import annotations
 
 from datetime import datetime
 
-from pydantic import BaseModel, Field
-
 from autoresolve.governance.catalog import ActionSpec
-from autoresolve.governance.policy import Policy
-from autoresolve.models import Device, Diagnosis, TelemetrySnapshot
+from autoresolve.governance.context import DeviceHistory, GovernanceContext
+from autoresolve.governance.policy import NON_DISABLABLE, Policy
+from autoresolve.governance.rules import RULES, Rule
+from autoresolve.models import VERDICT_SEVERITY, Device, Diagnosis, GovernanceDecision, TelemetrySnapshot, Verdict
+
+__all__ = ["DeviceHistory", "GovernanceContext", "GovernanceEngine", "enabled_rules"]
 
 
-class DeviceHistory(BaseModel):
-    auto_actions_24h: int = Field(description="SAFE-verdict executions on this device in the last 24 h")
-    failed_actions_24h: list[str] = Field(
-        description="Action ids whose validation failed on this device in the last 24 h"
-    )
+def enabled_rules(policy: Policy) -> tuple[Rule, ...]:
+    """Core rules stay on even for a Policy object that somehow skipped validation."""
+    return tuple(r for r in RULES if r.id in NON_DISABLABLE or r.id not in policy.disabled_rules)
 
 
-class GovernanceContext(BaseModel):
-    diagnosis: Diagnosis
-    device: Device
-    telemetry: TelemetrySnapshot
-    catalog: dict[str, ActionSpec]
-    policy: Policy
-    historical_success: tuple[float, int] | None = Field(
-        description="(rate, sample size) for the proposed action and category"
-    )
-    device_history: DeviceHistory
-    now: datetime = Field(description="Decision time, passed in so the engine never reads a clock")
+class GovernanceEngine:
+    def __init__(self, catalog: dict[str, ActionSpec], policy: Policy) -> None:
+        self.catalog = catalog
+        self.policy = policy
+
+    def context(
+        self,
+        *,
+        diagnosis: Diagnosis,
+        device: Device,
+        telemetry: TelemetrySnapshot,
+        historical_success: tuple[float, int] | None,
+        device_history: DeviceHistory,
+        now: datetime,
+    ) -> GovernanceContext:
+        """Combine the facts of one run with this engine's catalog and policy."""
+        return GovernanceContext(
+            diagnosis=diagnosis,
+            device=device,
+            telemetry=telemetry,
+            catalog=self.catalog,
+            policy=self.policy,
+            historical_success=historical_success,
+            device_history=device_history,
+            now=now,
+        )
+
+    def evaluate(self, ctx: GovernanceContext) -> GovernanceDecision:
+        rules = enabled_rules(ctx.policy)
+        results = [result for rule in rules if (result := rule(ctx)) is not None]
+        verdict = max((r.effect for r in results), key=VERDICT_SEVERITY.__getitem__, default=Verdict.SAFE)
+        spec = ctx.catalog.get(ctx.diagnosis.proposed_action or "")
+        return GovernanceDecision(
+            verdict=verdict,
+            risk=spec.risk if spec is not None else None,
+            rules_fired=results,
+            rules_evaluated=len(rules),
+            decided_at=ctx.now,
+        )

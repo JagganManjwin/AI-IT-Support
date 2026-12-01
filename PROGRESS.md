@@ -6,7 +6,7 @@
 | 1 Contracts & config | done | cdae375 | 140 tests at commit |
 | 2 Endpoint simulator | done | see git log | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
 | 3 Knowledge | done | see git log | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
-| 4 Governance engine | not started | | |
+| 4 Governance engine | done | see git log | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
 | 5 ITSM adapters | not started | | |
 | 6 Agents | not started | | |
 | 7 Workflow | not started | | |
@@ -33,6 +33,12 @@
   variables, incomplete credentials and a non-https ServiceNow URL all fail at load time.
 - **Phase 1 — `G-01` to `G-04` are protected in the `Policy` model**, not only in the loader.
 - **Phase 1 — fleet details the docs leave open** (hostnames, models, `@example.com` addresses) are invented.
+- **2026-12-02 — owner asked for all remaining phases without stopping for approval**, so the per-phase stop and
+  the plan-approval step were skipped from Phase 2 on.
+- **Phase 4 — a rule that raises blocks.** The docs do not say; failing closed is the only safe reading.
+- **Phase 4 — `GovernanceContext` lives in `governance/context.py`**, exported from `engine.py`, to avoid an import cycle.
+- **Phase 4 — G-03 ignores directory, spacing and a missing `.exe`** as well as case, so respellings are caught.
+- **Phase 4 — the executor's live precondition check follows the G-07 switch.**
 
 ## Deviations
 <!-- Anything built differently from the docs, with the reason -->

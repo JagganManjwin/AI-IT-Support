@@ -17,7 +17,9 @@ _STOPWORDS = frozenset(
 
 def tokenize(text: str) -> list[str]:
     """Lower-case words without stopwords, with plural and verb endings trimmed so variants match."""
-    words = re.findall(r"[a-z0-9]+", text.lower().replace("'", "").replace("2019", "").replace("wi-fi", "wifi"))
+    # Straight and curly apostrophes (U+2019): phones and Word type the curly one.
+    plain = text.lower().replace("'", "").replace(chr(0x2019), "").replace("wi-fi", "wifi")
+    words = re.findall(r"[a-z0-9]+", plain)
     return [_stem(word) for word in words if word not in _STOPWORDS]
 
 

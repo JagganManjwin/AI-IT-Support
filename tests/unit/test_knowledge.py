@@ -118,7 +118,8 @@ def test_ranking_is_best_first_and_stable() -> None:
 
 def test_tokenizer_joins_variants() -> None:
     assert tokenize("Printers printing") == tokenize("printer printed")
-    assert tokenize("won't") == ["wont"]
+    assert tokenize("won't") == tokenize("won" + chr(0x2019) + "t") == ["wont"]
+    assert tokenize("Excel 2019") == ["excel", "2019"]
     assert tokenize("Wi-Fi") == ["wifi"]
 
 
