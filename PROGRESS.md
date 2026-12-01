@@ -8,7 +8,7 @@
 | 3 Knowledge | done | see git log | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
 | 4 Governance engine | done | see git log | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
 | 5 ITSM adapters | done | see git log | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
-| 6 Agents | not started | | |
+| 6 Agents | done | see git log | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
 | 7 Workflow | not started | | |
 | 8 API | not started | | |
 | 9 Console | not started | | |
@@ -39,11 +39,20 @@
 - **Phase 4 — `GovernanceContext` lives in `governance/context.py`**, exported from `engine.py`, to avoid an import cycle.
 - **Phase 4 — G-03 ignores directory, spacing and a missing `.exe`** as well as case, so respellings are caught.
 - **Phase 4 — the executor's live precondition check follows the G-07 switch.**
+- **Phase 6 — the LLM cannot choose the device or the caller.** They are overwritten from the session, and runbook ids
+  that were not retrieved are dropped.
+- **Phase 6 — urgency keywords match whole words**, so "keyboard" is not "board".
 
 ## Deviations
 <!-- Anything built differently from the docs, with the reason -->
 
-None.
+- **INTEGRATIONS 1, forced `tool_choice`.** The documented default model, `claude-sonnet-5-5`, rejects forced tool use
+  with a 400. The provider offers the tool with `auto`, names it in the prompt, and treats a missing call as invalid
+  output (one retry).
+- **INTEGRATIONS 1, `max_tokens=1500`.** Current models think before answering and that counts towards the limit, so the
+  default is 8000. Low effort is requested where the model supports it.
+- **No server-side refusal fallback to another model.** It would break the documented rule of no silent fallback; a
+  refusal becomes an `LLMError` and the case escalates.
 
 ## Open questions
 <!-- For the owner -->
