@@ -2,17 +2,17 @@
 
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
-| 0 Scaffold & tooling | done | 789869a | `make setup lint test` verified with GNU make 4.4.1 on Windows |
-| 1 Contracts & config | done | cdae375 | 140 tests at commit |
-| 2 Endpoint simulator | done | b9640d6 | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
-| 3 Knowledge | done | e7c8c73 | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
-| 4 Governance engine | done | 16a012b | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
-| 5 ITSM adapters | done | 3ad1b92 | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
-| 6 Agents | done | a6f286f | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
-| 7 Workflow | done | 321f619 | `make demo` 9/9; matrix and all extra behaviour tests pass |
-| 8 API | done | d0abd5a | Every endpoint in API_AND_UI 1, checked against the doc by a test |
-| 9 Console | done | 46d7e58 | Walked through in a browser: chat, approve, reject, every page; screenshots in docs/screenshots |
-| 10 Eval, packaging, docs | done, except as listed under Not verified | c171179 | Offline eval: verdict 97.8%, action 93.3%, 0 unsafe of 45 |
+| 0 Scaffold & tooling | done | 72f2de9 | `make setup lint test` verified with GNU make 4.4.1 on Windows |
+| 1 Contracts & config | done | 417cafc | 140 tests at commit |
+| 2 Endpoint simulator | done | 412a47c | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
+| 3 Knowledge | done | f658326 | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
+| 4 Governance engine | done | bce011b | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
+| 5 ITSM adapters | done | d96e03d | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
+| 6 Agents | done | 0df7fdd | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
+| 7 Workflow | done | c2a9f24 | `make demo` 9/9; matrix and all extra behaviour tests pass |
+| 8 API | done | 0294fd7 | Every endpoint in API_AND_UI 1, checked against the doc by a test |
+| 9 Console | done | 20c8678 | Walked through in a browser: chat, approve, reject, every page; screenshots in docs/screenshots |
+| 10 Eval, packaging, docs | done, except as listed under Not verified | 979e078 | Offline eval: verdict 97.8%, action 93.3%, 0 unsafe of 45 |
 
 ## Decisions
 <!-- Ambiguities resolved during the build: what, why, which doc section -->
@@ -103,5 +103,5 @@ Items 7 and 8 are done, and item 4's `now` field is in place.
 | 13 | ServiceNow escalate sets `assignment_group` by name, but that row has no `sysparm_input_display_value=true` | Add the parameter, as create does | 5 |
 | 14 | Two reviewers could approve the same run at once | Approval is one conditional UPDATE; the loser gets 409 | 7, 8 |
 
-Owner decisions: install Docker to verify packaging; which git author identity to use before pushing (commits use the
-identity chosen by the owner). GNU make was installed for this user on 2026-12-02 through winget.
+Owner decisions: install Docker to verify packaging. The owner chose a personal email for all commits (2026-12-02).
+GNU make was installed for this user on 2026-12-02 through winget.
