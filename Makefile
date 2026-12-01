@@ -4,7 +4,7 @@
 RUN := uv run --no-sync
 HAS_WEB := $(wildcard web/package.json)
 
-.PHONY: setup dev test lint format demo eval build up
+.PHONY: setup dev dev-api dev-web test lint format demo eval build up
 
 setup:
 	uv sync --extra dev
@@ -13,7 +13,13 @@ ifneq ($(HAS_WEB),)
 endif
 
 dev:
-	@echo "make dev: not yet implemented (Phase 8 API, Phase 9 console)"
+	$(MAKE) -j2 dev-api dev-web
+
+dev-api:
+	$(RUN) uvicorn --factory autoresolve.api.app:create_app --reload --reload-dir src --reload-dir config --host 127.0.0.1 --port 8000
+
+dev-web:
+	npm --prefix web run dev
 
 test:
 	$(RUN) pytest --cov=autoresolve --cov-fail-under=85

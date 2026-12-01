@@ -10,7 +10,7 @@
 | 5 ITSM adapters | done | see git log | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
 | 6 Agents | done | see git log | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
 | 7 Workflow | done | see git log | `make demo` 9/9; matrix and all extra behaviour tests pass |
-| 8 API | not started | | |
+| 8 API | done | see git log | Every endpoint in API_AND_UI 1, checked against the doc by a test |
 | 9 Console | not started | | |
 | 10 Eval, packaging, docs | not started | | |
 
@@ -48,6 +48,10 @@
 - **Phase 7 — one run at a time per device**, so concurrent reports cannot each pass the rate limit.
 - **Phase 7 — an unexpected crash escalates the run** from its last saved state instead of leaving it running.
 - **Phase 7 — if the intake model fails** and no fallback is configured, the employee's own words are passed on.
+- **Phase 8 — KPI definitions** (the doc gives only names): auto-resolution = resolved with a SAFE verdict, of all runs;
+  approval and blocked = share of runs with a verdict; escalation = share of all runs; median = run start to resolution.
+- **Phase 8 — `/fleet` also returns `active_scenario`** and `/health` the ITSM URL, for the scenario lab and incident links.
+  Agents never read either.
 
 ## Deviations
 <!-- Anything built differently from the docs, with the reason -->
