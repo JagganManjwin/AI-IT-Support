@@ -3,7 +3,7 @@
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
 | 0 Scaffold & tooling | done | 789869a | Recipes run directly; GNU make itself not yet run (not installed locally) |
-| 1 Contracts & config | done | PENDING | 140 tests; GNU make itself still not run |
+| 1 Contracts & config | done | cdae375 | 140 tests; GNU make itself still not run |
 | 2 Endpoint simulator | not started | | |
 | 3 Knowledge | not started | | |
 | 4 Governance engine | not started | | |
