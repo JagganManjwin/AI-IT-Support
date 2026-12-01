@@ -9,7 +9,7 @@ from typing import Any
 
 from autoresolve.config_files import AppConfig
 from autoresolve.governance.engine import DeviceHistory, GovernanceContext
-from autoresolve.models import Diagnosis, Evidence, ProcessInfo, TelemetrySnapshot
+from autoresolve.models import Diagnosis, Evidence, IssueSummary, ProcessInfo, TelemetrySnapshot
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config"
@@ -67,6 +67,18 @@ def build_diagnosis(**overrides: Any) -> Diagnosis:
         "reasoning": "dns_ok is false",
     }
     return Diagnosis.model_validate({**values, **overrides})
+
+
+def build_issue(**overrides: Any) -> IssueSummary:
+    values: dict[str, Any] = {
+        "device_id": "LT-0142",
+        "caller": "Priya Nair",
+        "symptom": "Websites will not load",
+        "category": "network",
+        "urgency": "medium",
+        "details": "Websites will not load. Started an hour ago.",
+    }
+    return IssueSummary.model_validate({**values, **overrides})
 
 
 def build_ctx(config: AppConfig, **overrides: Any) -> GovernanceContext:

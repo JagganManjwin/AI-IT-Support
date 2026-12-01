@@ -7,7 +7,7 @@
 | 2 Endpoint simulator | done | see git log | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
 | 3 Knowledge | done | see git log | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
 | 4 Governance engine | done | see git log | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
-| 5 ITSM adapters | not started | | |
+| 5 ITSM adapters | done | see git log | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
 | 6 Agents | not started | | |
 | 7 Workflow | not started | | |
 | 8 API | not started | | |
