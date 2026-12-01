@@ -2,7 +2,7 @@
 
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
-| 0 Scaffold & tooling | done | `chore: scaffold` | Recipes run directly; GNU make itself not yet run (not installed locally) |
+| 0 Scaffold & tooling | done | 789869a | Recipes run directly; GNU make itself not yet run (not installed locally) |
 | 1 Contracts & config | not started | | |
 | 2 Endpoint simulator | not started | | |
 | 3 Knowledge | not started | | |
