@@ -2,17 +2,17 @@
 
 | Phase | Status | Commit | Notes |
 |---|---|---|---|
-| 0 Scaffold & tooling | done | 72f2de9 | `make setup lint test` verified with GNU make 4.4.1 on Windows |
-| 1 Contracts & config | done | 417cafc | 140 tests at commit |
-| 2 Endpoint simulator | done | 412a47c | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
-| 3 Knowledge | done | f658326 | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
-| 4 Governance engine | done | bce011b | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
-| 5 ITSM adapters | done | d96e03d | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
-| 6 Agents | done | 0df7fdd | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
-| 7 Workflow | done | c2a9f24 | `make demo` 9/9; matrix and all extra behaviour tests pass |
-| 8 API | done | 0294fd7 | Every endpoint in API_AND_UI 1, checked against the doc by a test |
-| 9 Console | done | 20c8678 | Walked through in a browser: chat, approve, reject, every page; screenshots in docs/screenshots |
-| 10 Eval, packaging, docs | done, except as listed under Not verified | 979e078 | Offline eval: verdict 97.8%, action 93.3%, 0 unsafe of 45 |
+| 0 Scaffold & tooling | done | d77c343 | `make setup lint test` verified with GNU make 4.4.1 on Windows |
+| 1 Contracts & config | done | 36b3adb | 140 tests at commit |
+| 2 Endpoint simulator | done | edbb7de | `governance/checks.py` pulled forward: acceptance compares telemetry with preconditions |
+| 3 Knowledge | done | 8d9ff14 | Outcomes by quota, as agreed; BM25Plus instead of Okapi (negative IDF on ten documents) |
+| 4 Governance engine | done | 9684857 | 16 rules, 99% coverage on governance/; weakened copies of the safety code fail the tests |
+| 5 ITSM adapters | done | f5391e2 | Retry-once as specified; a create that times out after the server acted could open a duplicate incident |
+| 6 Agents | done | b9960f9 | Both real SDKs exercised against a local fake server; no real LLM call made (no key) |
+| 7 Workflow | done | 6d50463 | `make demo` 9/9; matrix and all extra behaviour tests pass |
+| 8 API | done | 0e94367 | Every endpoint in API_AND_UI 1, checked against the doc by a test |
+| 9 Console | done | 127b730 | Walked through in a browser: chat, approve, reject, every page; screenshots in docs/screenshots |
+| 10 Eval, packaging, docs | done, except as listed under Not verified | 7b94ba0 | Offline eval: verdict 97.8%, action 93.3%, 0 unsafe of 45 |
 
 ## Decisions
 <!-- Ambiguities resolved during the build: what, why, which doc section -->
